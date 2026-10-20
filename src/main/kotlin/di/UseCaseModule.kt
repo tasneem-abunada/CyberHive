@@ -1,6 +1,7 @@
 package org.example.di
 
 import org.example.domain.algorithm.greedy.GreedyFleetDispatcher
+import org.example.domain.algorithm.knn.KnnSectorClassifier
 import org.example.domain.algorithm.search.BreadthFirstSearchRouter
 import org.example.domain.algorithm.search.Router
 import org.example.domain.algorithm.search.WarehouseGraph
@@ -11,6 +12,7 @@ import org.example.domain.usecase.AddVehicleToHubUseCase
 import org.example.domain.usecase.AnalyzeTreePerformanceUseCase
 import org.example.domain.usecase.AssignPackageToCargoQueueUseCase
 import org.example.domain.usecase.CalculatePricingPackageUseCase
+import org.example.domain.usecase.ClassifyPackageSectorUseCase
 import org.example.domain.usecase.DispatchFleetGreedyUseCase
 import org.example.domain.usecase.DispatchVehicleUseCase
 import org.example.domain.usecase.FindFewestHopsRouteUseCase
@@ -28,6 +30,7 @@ import org.example.domain.usecase.MarkWarehouseOutOfServiceUseCase
 import org.example.domain.usecase.RedistributeFleetUseCase
 import org.example.domain.usecase.ReroutePackageUseCase
 import org.example.domain.usecase.TraceHubLineageUseCase
+import org.example.domain.usecase.TrackActiveFleetUseCase
 import org.example.domain.usecase.TrackVehicleCurrentLocationUseCase
 import org.example.domain.usecase.crud.packages.CreatePackageUseCase
 import org.example.domain.usecase.crud.packages.DeletePackageUseCase
@@ -324,6 +327,18 @@ val useCaseModule = module {
     factory { (tree: WarehouseNode) ->
         TraceHubLineageUseCase(
             tree = tree
+        )
+    }
+
+    factory {
+        TrackActiveFleetUseCase(
+            vehicleRepository = get()
+        )
+    }
+    factory {
+        ClassifyPackageSectorUseCase(
+            packageRepository = get(),
+            classifier = KnnSectorClassifier()
         )
     }
 }
